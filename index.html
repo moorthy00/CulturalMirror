@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CulturalMirror</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Cross-Cultural Communication Advisor</p>
+        <h1>CulturalMirror helps you review tone before your message crosses cultures.</h1>
+        <p class="hero-text">
+          Analyze business writing for phrases that may sound too blunt, too casual, or culturally awkward for different audiences such as American teams, Japanese business contacts, or multinational groups.
+        </p>
+      </div>
+
+      <div class="hero-card">
+        <div class="stat">
+          <span class="stat-label">Profiles</span>
+          <strong>American, Japanese, Multinational</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Analysis</span>
+          <strong>Phrase risk + intent + rewrite</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Output</span>
+          <strong>Actionable revision guidance</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel controls-panel">
+        <div class="panel-heading">
+          <p class="section-kicker">Message Intake</p>
+          <h2>Review a draft</h2>
+        </div>
+
+        <form id="analyzer-form" class="analyzer-form">
+          <label>
+            Your message
+            <textarea id="message-input" name="message" rows="10" maxlength="5000" required>Hi team,
+
+I think we can definitely crush this deadline if everyone steps up and shows some hustle.
+This is a no-brainer, so let's just get it done ASAP.
+
+Thanks,
+John</textarea>
+          </label>
+
+          <label>
+            Target audience
+            <select id="audience-select" name="audience">
+              <option value="american">American workplace</option>
+              <option value="japanese" selected>Japanese business communication</option>
+              <option value="multinational">Multinational team</option>
+            </select>
+          </label>
+
+          <label>
+            Message context
+            <select id="context-select" name="context">
+              <option value="email" selected>Email / formal note</option>
+              <option value="chat">Team chat</option>
+              <option value="client">Client-facing message</option>
+              <option value="manager">Manager update</option>
+            </select>
+          </label>
+
+          <button type="submit">Analyze Message</button>
+        </form>
+
+        <div class="notes">
+          <h3>What CulturalMirror checks</h3>
+          <ul>
+            <li>Blunt imperatives and high-pressure wording.</li>
+            <li>Expressions that may threaten harmony or face-saving norms.</li>
+            <li>Casual phrasing that may not fit formal business communication.</li>
+            <li>Direct criticism, overconfidence, and dismissive tone markers.</li>
+            <li>Safer rewrites that preserve the original intent.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel results-panel">
+        <div class="panel-heading">
+          <p class="section-kicker">Analysis Output</p>
+          <h2>Cross-cultural review</h2>
+        </div>
+
+        <div class="summary-grid">
+          <article>
+            <span>Audience</span>
+            <strong id="summary-audience">Japanese business communication</strong>
+          </article>
+          <article>
+            <span>Context</span>
+            <strong id="summary-context">Email / formal note</strong>
+          </article>
+          <article>
+            <span>Issues</span>
+            <strong id="summary-issues">0</strong>
+          </article>
+          <article>
+            <span>Risk level</span>
+            <strong id="summary-risk">Low</strong>
+          </article>
+          <article>
+            <span>Readiness</span>
+            <strong id="summary-ready">Needs review</strong>
+          </article>
+        </div>
+
+        <div class="results-grid">
+          <section class="result-card">
+            <div class="result-header">
+              <h3>Highlighted message</h3>
+              <span class="pill" id="detected-count-pill">0 findings</span>
+            </div>
+            <div id="highlighted-message" class="message-preview"></div>
+          </section>
+
+          <section class="result-card">
+            <div class="result-header">
+              <h3>Detected issues</h3>
+            </div>
+            <div id="issues-list" class="issues-list"></div>
+          </section>
+
+          <section class="result-card explanation-card">
+            <div class="result-header">
+              <h3>Risk explanation</h3>
+            </div>
+            <div id="explanation-panel" class="explanation-panel"></div>
+          </section>
+
+          <section class="result-card revised-card">
+            <div class="result-header">
+              <h3>Suggested rewrite</h3>
+              <span class="ready-indicator" id="ready-indicator">Not ready</span>
+            </div>
+            <div id="rewritten-message" class="rewritten-message"></div>
+            <div class="output-actions">
+              <button id="copy-button" type="button">Copy Rewrite</button>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
